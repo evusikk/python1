@@ -1,0 +1,36 @@
+print("ЧЕГО СКАЗАТЬ-ТО ХОЛТЕЛ, МИЛОК?!")
+
+г = 1930
+score = 0
+
+while True:
+    text = input("> ")
+    if text == "ПОКА!":
+        score += 1
+    else:
+        score = 0
+    
+    if score == 3:
+        print("ДО СВИДАНИЯ, МИЛЫЙ!")
+        break
+    
+    scream = 1
+    letters = 0
+    
+    i = 0
+    while i < len(text):
+        с = text[i]
+        if 'А' <= с <= 'Я':
+            letters = 1
+        elif 'а' <= с <= 'я':
+            letters = 1
+            scream = 0
+        i += 1
+
+    if scream and letters:
+        print(f"НЕТ, НИ РАЗУ С {г} ГОДА!")
+        г += 1
+        if г > 1950:
+            г = 1930
+    else:
+        print("АСЬ?! ГОВОРИ ГРОМЧЕ, ВНУЧЕК!")
